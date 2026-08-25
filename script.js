@@ -20,7 +20,7 @@
  * 本番環境に合わせて以下のURLを変更してください。
  * (例: "https://anonymous-discord-chat.<your-subdomain>.workers.dev")
  */
-const API_ENDPOINT = "https://example.workers.dev";
+const API_ENDPOINT = "https://anonymous-discord-worker.himajin.workers.dev/";
 
 /**
  * 開発用モックフラグ
