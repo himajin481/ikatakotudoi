@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discordへ匿名でメッセージを送信できるWebチャットフォーム">
+  <title>匿名チャット | Discordメッセージ送信</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <main class="chat-card">
+      <!-- ヘッダー -->
+      <header class="chat-header">
+        <div class="header-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.08L2.1 21.2a.75.75 0 0 0 .9.9l4.12-1.28A9.96 9.96 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1 class="header-title">匿名チャット</h1>
+          <p class="header-subtitle">Discordへ匿名でメッセージを送信</p>
+        </div>
+      </header>
+
+      <!-- 匿名ID表示バッジ -->
+      <section class="id-section" aria-label="あなたの匿名ID">
+        <div class="id-badge">
+          <span class="id-label">送信者ID:</span>
+          <span id="anonymous-id" class="id-value">読み込み中...</span>
+          <button id="regenerate-id-btn" class="btn-icon" type="button" title="IDを再生成" aria-label="IDを再生成">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+            </svg>
+          </button>
+        </div>
+        <p class="id-note">※ このIDはブラウザ内で一時的に生成された表示用IDです。</p>
+      </section>
+
+      <!-- メッセージ投稿フォーム -->
+      <form id="message-form" class="message-form" novalidate>
+        <div class="form-group">
+          <label for="message-input" class="form-label">メッセージ</label>
+          <div class="textarea-wrapper">
+            <textarea
+              id="message-input"
+              class="form-textarea"
+              placeholder="メッセージを入力…"
+              maxlength="500"
+              rows="5"
+              required
+              aria-describedby="char-counter form-hint"
+            ></textarea>
+          </div>
+          <div class="form-meta">
+            <span id="form-hint" class="form-hint">Shift + Enter で改行 / Ctrl + Enter で送信</span>
+            <div id="char-counter" class="char-counter" aria-live="polite">
+              <span id="char-count">0</span> / 500
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="submit-btn" class="submit-btn" disabled>
+          <span class="btn-text">Discordへ送信</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <!-- 状態表示エリア -->
+      <div id="status-container" class="status-container" aria-live="polite" role="region">
+        <!-- JSで動的にメッセージを挿入 -->
+      </div>
+
+      <!-- 注意事項フッター -->
+      <footer class="chat-footer">
+        <p class="disclaimer">
+          ※ 誹謗中傷や公序良俗に反する投稿はお控えください。<br>
+          ※ 本サービスは完全な匿名性を技術的に保証するものではありません。
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
